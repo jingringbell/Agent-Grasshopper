@@ -1,0 +1,46 @@
+{
+  "name": "agent-grasshopper",
+  "version": "0.1.0",
+  "description": "Agent-Grasshopper: open-source headless TCP bridge that lets any AI Agent drive Rhino 8 / Grasshopper 8 via JSON over TCP 18792. Human-facing README + self-installing Agent skill under skills/agent-grasshopper/.",
+  "type": "directory-template",
+  "target_env": {
+    "os": "macOS",
+    "rhino": "8.x",
+    "grasshopper": "8.x",
+    "python": ">=3.9",
+    "dotnet": "7.0"
+  },
+  "components": {
+    "plugin": "Grasshopper plugin source (C# / .NET 7 / outputs .gha). Registers 1 visible component: Bridge Status (canvas indicator light)",
+    "skill": "Agent skill at skills/agent-grasshopper/ — Agent reads SKILL.md on load. Includes first-run setup, 4-step workflow, 135+ command reference, planning template, troubleshooting recipes, Mac port quirks.",
+    "python_client": "Zero-dependency Python client (agent_grasshopper_client.py) wrapping all 135+ commands",
+    "examples": "Worked modeling examples (examples/workflow_demo.md)"
+  },
+  "icon": {
+    "source": "Phosphor Icons (bird, MIT) — see NOTICE for attribution",
+    "color": "#4FC3F7",
+    "files": [
+      "plugin/assets/icon.png (32x32 RGBA)",
+      "plugin/assets/icon.ico (multi-resolution: 16/24/32/48/64/128/256)",
+      "plugin/assets/icon-256.png (HD preview)",
+      "plugin/assets/icon-preview.png (on GH dark canvas)"
+    ],
+    "embedded_in_gha": true,
+    "embedded_resource_name": "AgentGrasshopper.assets.icon.png",
+    "override_property": "GH_AssemblyInfo.Icon (Bitmap, get-only, virtual)",
+    "override_location": "plugin/AssemblyInfo.cs (static ctor loads + Icon property returns)"
+  },
+  "structure": {
+    "README.md": "Human-facing entry: what is this, how to give the skill to an Agent, architecture concept",
+    "plugin/": "Plugin source + icon assets + icon generation script",
+    "skills/agent-grasshopper/": "Agent skill — Agent reads SKILL.md on load; references/ contains install, launch, workflow, best-practices, commands, protocol, troubleshooting, pitfalls",
+    "tests/": "Command test scaffold"
+  },
+  "commands_count": 135,
+  "protocol": "JSON over TCP 18792",
+  "license": "MIT",
+  "attribution": {
+    "rhino_grasshopper_sdk": "Developed using McNeel Grasshopper SDK (https://www.rhino3d.com/)",
+    "phosphor_icons": "Icon derived from Phosphor Icons (https://phosphoricons.com/, MIT)"
+  }
+}

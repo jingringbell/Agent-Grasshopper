@@ -1,0 +1,73 @@
+Agent-Grasshopper
+Copyright (c) 2026 Agent-Grasshopper contributors
+Licensed under the MIT License (see LICENSE).
+
+================================================================================
+0. Third-party software disclaimer (READ THIS FIRST)
+================================================================================
+
+This project is a thin plugin wrapper that lets an AI Agent drive Grasshopper
+through its public SDK. It does NOT include, redistribute, host, or circumvent
+the licensing of:
+
+  - **Rhino 8** — commercial 3D modeling software by Robert McNeel & Associates
+  - **Grasshopper 8** — commercial visual programming plugin for Rhino
+
+You are solely responsible for obtaining a valid, paid Rhino 8 license from
+McNeel before installing or using this plugin. The author of this project does
+not provide, host, recommend, or support any pirated, cracked, or unauthorized
+copies of Rhino or Grasshopper.
+
+If you do not yet have a Rhino 8 license, please obtain one from the official
+McNeel website (https://www.rhino3d.com/) before proceeding.
+
+This project is provided "as is" under the MIT License, with no warranty. The
+authors and contributors are not liable for any license violation you may
+commit by using Rhino or Grasshopper without a valid license.
+
+================================================================================
+1. McNeel Grasshopper SDK and RhinoCommon
+================================================================================
+
+The AgentGrasshopper plugin is built using the public Grasshopper SDK and
+RhinoCommon API provided by Robert McNeel & Associates.
+
+  - Rhino and Grasshopper are products of Robert McNeel & Associates
+    (https://www.rhino3d.com/)
+  - The Grasshopper SDK is freely available for plugin developers.
+  - The resulting compiled plugin (.gha) requires a valid Rhino 8 license to
+    load and run; this project does not redistribute Rhino or Grasshopper.
+  - API documentation: https://developer.rhino3d.com/api/ and
+    https://mcneel.github.io/grasshopper-api-docs/
+
+No source code from McNeel is included in this project. Only the public .NET
+assembly references are used at build time, in accordance with McNeel's
+publicly available SDK terms.
+
+================================================================================
+2. Phosphor Icons (icon)
+================================================================================
+
+The default plugin icon (`plugin/assets/icon-source.svg` and the derived
+`icon.png`, `icon.ico`, `icon-256.png`, `icon-preview.png`) is derived from
+the "bird" glyph in the Phosphor Icons family.
+
+  - Phosphor Icons: https://phosphoricons.com/
+  - License: MIT
+  - Copyright (c) 2020, Phosphor Icons
+
+The MIT license text for Phosphor Icons is identical in spirit to the one
+shipped with this project (see LICENSE). Per the Phosphor Icons MIT terms, the
+above copyright notice and this permission notice are preserved here.
+
+The icon was processed (`plugin/assets/postprocess_icon.py`) to fit the
+embedded format required by `GH_AssemblyInfo.Icon` (32x32 RGBA PNG embedded
+as a .NET resource, plus a multi-resolution `.ico` for Windows).
+
+================================================================================
+3. .NET runtime libraries
+================================================================================
+
+The plugin targets .NET 7.0 and is built with Microsoft's .NET SDK and
+runtime libraries. .NET is governed by the MIT License; see
+https://github.com/dotnet/runtime for the full text.

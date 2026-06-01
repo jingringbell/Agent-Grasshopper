@@ -1,0 +1,43 @@
+# Build outputs
+bin/
+obj/
+out/
+*.gha
+*.dll
+*.pdb
+*.exe
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.venv/
+venv/
+
+# macOS
+.DS_Store
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.vs/
+
+# Local dev artifacts
+session-state.md
+*.log
+agent_grasshopper_server.log
+
+# Test caches
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Distribution
+dist/
+build/
+*.whl
+*.tar.gz
